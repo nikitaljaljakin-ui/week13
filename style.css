@@ -1,0 +1,521 @@
+/* ===== Variables ===== */
+:root {
+  --taupe: #7d6f6f;
+  --taupe-light: #afa5a5;
+  --orange: #fd8b44;
+  --orange-soft: #ffe8d8;
+  --text: #000;
+  --font-title: "Playfair Display", serif;
+  --font-body: "Roboto", sans-serif;
+  --font-links: "Quicksand", sans-serif;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--text);
+  background: #fff;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== Page ===== */
+.page {
+  max-width: 771px;
+  margin: 0 auto;
+  padding: 46px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--taupe);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header__title {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 1.2;
+  padding-left: 19px;
+}
+
+.header__role {
+  font-size: 24px;
+  padding-left: 19px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-left: 19px;
+}
+
+.tags li {
+  padding: 6px 16px;
+  font-size: 18px;
+  font-weight: 500;
+  background: var(--orange-soft);
+  border: 1px solid var(--orange);
+  border-radius: 20px;
+}
+
+.banner {
+  width: 100%;
+  height: 244px;
+  object-fit: cover;
+  margin-top: 12px;
+  background: var(--taupe-light);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 60px;
+  padding-right: 30px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+}
+
+.icon-btn svg {
+  width: 40px;
+  height: 40px;
+  fill: var(--taupe);
+  transition: fill 0.3s ease-in-out;
+}
+
+.icon-btn:hover svg,
+.icon-btn:focus-visible svg {
+  fill: var(--orange);
+}
+
+.icon-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== Main ===== */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section > p {
+  font-size: 18px;
+}
+
+/* ===== Carousel (week 12) ===== */
+.carousel {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--taupe-light);
+  cursor: pointer;
+}
+
+.carousel__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.carousel:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.section > p.carousel__hint {
+  font-size: 14px;
+  color: var(--taupe);
+}
+
+/* two columns (CSS Grid) */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 70px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 22px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 19px;
+}
+
+.list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.list--plain li {
+  font-size: 22px;
+}
+
+.list--bold li {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.list strong {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.list a {
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
+}
+
+.list a:hover,
+.list a:focus-visible {
+  color: var(--orange);
+}
+
+/* work experience */
+.job {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 22px;
+}
+
+.job + .job {
+  margin-top: 6px;
+}
+
+.job h3 {
+  font-size: 24px;
+}
+
+/* ===== Message form ===== */
+.message {
+  align-items: stretch;
+  gap: 24px;
+  padding-top: 20px;
+}
+
+.rule {
+  width: 324px;
+  height: 3px;
+  margin: 0 auto;
+  background: var(--taupe);
+  border: none;
+}
+
+.message__title {
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 191px;
+  padding: 14px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  resize: vertical;
+  border: 1px solid var(--taupe-light);
+  outline: none;
+  transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* :focus – the field the user is typing in */
+textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-soft);
+}
+
+.form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-left: 17px;
+}
+
+.form__email {
+  font-size: 18px;
+}
+
+/* ===== Animated button ===== */
+.btn {
+  width: 331px;
+  height: 89px;
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: #fff;
+  background: var(--taupe);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.5s ease-in-out, font-size 0.5s ease-in-out, transform 0.15s ease-in-out;
+}
+
+/* :hover – mouse is over the button */
+.btn:hover {
+  background: var(--orange);
+  font-size: 28px;
+}
+
+/* :active – the button is being pressed */
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--orange-soft);
+  outline-offset: 3px;
+}
+
+/* ===== Footer ===== */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding-top: 20px;
+}
+
+.social {
+  display: flex;
+  gap: 106px;
+}
+
+.social svg {
+  display: block;
+  width: 100px;
+  height: 100px;
+  fill: var(--taupe-light);
+  transition: fill 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.social a:hover svg,
+.social a:focus-visible svg {
+  fill: var(--taupe);
+  transform: scale(1.08);
+}
+
+.footer__nav {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-links);
+  font-size: 24px;
+}
+
+.footer__nav a {
+  text-decoration: none;
+  transition: color 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.footer__nav a:hover,
+.footer__nav a:focus-visible {
+  color: var(--orange);
+  transform: scale(1.1);
+}
+
+.footer__copy {
+  font-size: 24px;
+}
+
+/* ===== Mobile (CSS Grid collapses to one column) ===== */
+@media (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
+
+  .page {
+    padding: 40px 16px 48px;
+    gap: 28px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  .header__title {
+    font-size: 34px;
+    padding-left: 8px;
+  }
+
+  .header__role,
+  .tags {
+    padding-left: 8px;
+  }
+
+  .header__role {
+    font-size: 18px;
+  }
+
+  .tags li {
+    font-size: 16px;
+  }
+
+  .banner {
+    height: 200px;
+  }
+
+  .actions {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .section > p,
+  .form__email {
+    font-size: 16px;
+  }
+
+  .main {
+    gap: 28px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .column {
+    padding-left: 12px;
+  }
+
+  .list--plain li,
+  .list--bold li,
+  .list strong {
+    font-size: 20px;
+  }
+
+  .job {
+    padding-left: 12px;
+  }
+
+  .job h3 {
+    font-size: 22px;
+  }
+
+  textarea {
+    min-height: 160px;
+  }
+
+  .form__row {
+    flex-direction: column-reverse;
+    padding-left: 0;
+    gap: 16px;
+  }
+
+  .btn {
+    width: 100%;
+    height: 64px;
+  }
+
+  .footer {
+    gap: 32px;
+  }
+
+  .social {
+    gap: 36px;
+  }
+
+  .social svg {
+    width: 72px;
+    height: 72px;
+  }
+
+  .footer__nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+}

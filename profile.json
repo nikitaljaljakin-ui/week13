@@ -1,0 +1,14 @@
+{
+    "fName": "John",
+    "lName": "Doe",
+    "age": 19,
+    "email": "john.doe@example.com",
+    "phone": "+372 5555 5555",
+    "location": "Tallinn, Estonia",
+    "linkedin": "linkedin.com/in/johndoe",
+    "role": "Junior Web Developer",
+    "about": "Motivated IT student with a passion for clean, simple web design. I am looking for an internship where I can use my Figma and front-end skills, work with a friendly team and keep learning every day.",
+    "tags": ["Figma", "HTML & CSS", "JavaScript"],
+    "skills": ["Figma (wireframes)", "HTML & CSS", "JavaScript (basics)", "Teamwork"],
+    "languages": ["Estonian – native", "English – B2", "Russian – native", "Web Basics certificate, 2025"]
+}
